@@ -104,7 +104,11 @@
    ```bash
    python main.py
    ```
-
+### **UniTests**
+1. run the following command:
+   ```bash
+   python -m unittest discover tests
+   ```
 ---
 
 ## **Contributing**
