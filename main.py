@@ -5,7 +5,6 @@ from models.text_model import TextModel
 from controllers.main_controller import MainController
 from views.main_window import MainWindow
 from dotenv import load_dotenv
-load_dotenv()
 
 def load_stylesheet(file_path):
     absolute_path = os.path.join(os.path.dirname(__file__), file_path)
@@ -13,6 +12,7 @@ def load_stylesheet(file_path):
         return file.read()
 
 def main():
+    load_dotenv()
     app = QApplication(sys.argv)
 
     # Load the CSS file and apply the styles

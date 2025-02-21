@@ -1,5 +1,5 @@
 import requests
-from bs4 import BeautifulSoup  # Remove if not used in your project
+from bs4 import BeautifulSoup  
 
 class TextModel:
     def __init__(self, api_url):
