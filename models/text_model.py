@@ -1,5 +1,4 @@
 import requests
-from bs4 import BeautifulSoup  
 
 class TextModel:
     def __init__(self, api_url):
@@ -14,15 +13,21 @@ class TextModel:
             "stream": False,
         }
         headers = {"Content-Type": "application/json"}
+
         try:
             response = requests.post(self.api_url, json=payload, headers=headers)
-            response.raise_for_status()
+            response.raise_for_status()  # Raise an exception for HTTP errors
             return response.json().get("response", "")
         except requests.exceptions.RequestException as e:
             raise Exception(f"API request failed: {str(e)}")
+        except ValueError as e:
+            raise Exception(f"Invalid API response: {str(e)}")
 
     def summarize_text(self, text):
         """Summarizes text in the same language as the input."""
+        if not text.strip():
+            raise Exception("Input text cannot be empty.")
+
         prompt = (
             "Summarize the following text concisely and the output MUST be in the same language as the input text."
             "The summary should be structured as HTML with the following format:\n\n"
@@ -42,9 +47,12 @@ class TextModel:
 
     def generate_questions(self, text):
         """Generates questions in the same language as the input text."""
+        if not text.strip():
+            raise Exception("Input text cannot be empty.")
+
         prompt = (
             "Based on the following text, generate 5 multiple-choice questions. "
-                "the questions and answer options MUST BE in the same language as the input text. "
+            "The questions and answer options MUST BE in the same language as the input text. "
             "Use this HTML format for the output:\n\n"
             "<h3>Questions:</h3>\n"
             "<div>\n"
@@ -67,4 +75,3 @@ class TextModel:
             "Remember: The output must be in the same language as the input text."
         )
         return self._make_api_request(prompt)
-

@@ -1,36 +1,46 @@
 import sys
 import os
-from PyQt5.QtWidgets import QApplication
+from PyQt5.QtWidgets import QApplication, QMessageBox
+from dotenv import load_dotenv
 from models.text_model import TextModel
 from controllers.main_controller import MainController
 from views.main_window import MainWindow
-from dotenv import load_dotenv
 
 def load_stylesheet(file_path):
-    absolute_path = os.path.join(os.path.dirname(__file__), file_path)
-    with open(absolute_path, "r") as file:
-        return file.read()
+    try:
+        with open(file_path, "r") as file:
+            return file.read()
+    except Exception as e:
+        QMessageBox.critical(None, "Error", f"Failed to load stylesheet: {str(e)}")
+        return ""
 
 def main():
-    load_dotenv()
-    app = QApplication(sys.argv)
+    try:
+        load_dotenv()
+        api_url = os.getenv("API_URL")
+        if not api_url:
+            raise Exception("API_URL environment variable is not set.")
 
-    # Load the CSS file and apply the styles
-    stylesheet = load_stylesheet("styles/style.css")
-    app.setStyleSheet(stylesheet)
+        app = QApplication(sys.argv)
 
-    # Initialize model, view, and controller
-    api_url = os.getenv("API_URL")  # Replace with your API URL
-    model = TextModel(api_url)
-    view = MainWindow(None)  # Controller will be set next
-    controller = MainController(model, view)
-    view.controller = controller  # Set the controller for the view
+        # Load the CSS file and apply the styles
+        stylesheet = load_stylesheet("styles/style.css")
+        app.setStyleSheet(stylesheet)
 
-    # Show the main window
-    view.show()
+        # Initialize model, view, and controller
+        model = TextModel(api_url)
+        view = MainWindow(None)
+        controller = MainController(model, view)
+        view.controller = controller
 
-    # Run the application
-    sys.exit(app.exec_())
+        # Show the main window
+        view.show()
+
+        # Run the application
+        sys.exit(app.exec_())
+    except Exception as e:
+        QMessageBox.critical(None, "Error", f"Application failed to start: {str(e)}")
+        sys.exit(1)
 
 if __name__ == "__main__":
     main()

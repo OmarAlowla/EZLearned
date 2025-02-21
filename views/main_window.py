@@ -1,6 +1,8 @@
 from PyQt5.QtWidgets import QMainWindow, QTextEdit, QPushButton, QVBoxLayout, QWidget, QLabel, QMessageBox
 from views.summary_window import SummaryWindow
 from views.questions_window import QuestionsWindow
+from PyQt5.QtWidgets import QMessageBox
+
 class MainWindow(QMainWindow):
     def __init__(self, controller):
         super().__init__()
