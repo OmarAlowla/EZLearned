@@ -91,7 +91,7 @@
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/yourusername/EZLearned.git
+   git clone https://github.com/OmarAlowla/EZLearned.git
    cd EZLearned
    ```
 
